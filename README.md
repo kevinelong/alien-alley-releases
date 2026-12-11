@@ -1,7 +1,9 @@
-# Alien Alley - Windows builds
+# Alien Alley - Windows and Android builds
 
-Download the latest Windows x64 build from
+Download the latest Windows x64 or Android debug build from
 [Releases](https://github.com/kevinelong/alien-alley-releases/releases/latest).
+
+## Windows
 
 The zip contains `alien-alley.exe`, the licence, third-party notices and a
 short README. No installer and no runtime are required; all art, sound and
@@ -9,25 +11,37 @@ music are embedded in the executable.
 
 **v0.10.1** adds waves and combo scoring, an every-fifth-wave boss with a health
 bar, F2/F11 window controls, independent smooth planets, and the four enemy
-classes plus shield/rapid/super-bomb powerups. The same expanded gameplay is now
-in the single-file HTML web app; the C port and current Android APK remain the
-1994 baseline.
+classes plus shield/rapid/super-bomb powerups. The same expanded gameplay is now in the single-file HTML web app and the
+Android debug APK. The C port remains the 1994 baseline.
 
 - Source: https://github.com/kevinelong/alien-alley
 - Play in a browser: https://kevinelong.github.io/alien-alley/
 - Licence: FSL-1.1-MIT for the new code/docs; original assets remain freeware
   with credits retained. See `LICENSE.md` and `NOTICE.md`.
 
+## Android
+
+`AlienAlley-v0.10.1-android-debug.apk` is a debug-signed APK carrying the same
+expanded gameplay: four enemy classes, powerups, waves/boss/combo overlays and
+smooth planets.
+
+- arm64-v8a + x86_64; minSdk 26, targetSdk 33; landscape/fullscreen
+- versionName 0.10.1, versionCode 1; no custom launcher icon yet
+- Install with `adb install -r AlienAlley-v0.10.1-android-debug.apk`, or open
+the APK on the device and allow installation from that source.
+
 ## Verify
 
-Download the `.sha256` alongside the zip and compare:
+Download the `.sha256` alongside the artifact and compare:
 
 ```text
 sha256sum -c AlienAlley-v0.10.1-win64.zip.sha256
+sha256sum -c AlienAlley-v0.10.1-android-debug.apk.sha256
 ```
 
 or on Windows PowerShell:
 
 ```powershell
 Get-FileHash .\AlienAlley-v0.10.1-win64.zip -Algorithm SHA256
+Get-FileHash .\AlienAlley-v0.10.1-android-debug.apk -Algorithm SHA256
 ```
